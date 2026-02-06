@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Quiz</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app__header">
+      <h1 class="app__title">Interactive Quiz</h1>
+      <button id="themeToggle" class="btn btn--ghost" aria-pressed="false" title="Toggle theme">🌙</button>
+    </header>
+
+    <main class="card" role="main">
+      <section id="intro" class="intro">
+        <p>Test your knowledge with this short quiz. You get instant feedback for each answer and a final score summary.</p>
+        <ul class="intro__features">
+          <li>Dynamic question loading</li>
+          <li>Instant feedback</li>
+          <li>Progress tracking</li>
+        </ul>
+        <div class="intro__actions">
+          <button id="startBtn" class="btn btn--primary">Start Quiz</button>
+        </div>
+      </section>
+
+      <section id="quiz" class="quiz hidden" aria-live="polite">
+        <div class="quiz__meta">
+          <div class="progress">
+            <div id="progressBar" class="progress__bar" style="width: 0%"></div>
+          </div>
+          <div class="quiz__counts">
+            <span id="questionIndex">1</span>/<span id="questionTotal">0</span>
+          </div>
+        </div>
+
+        <h2 id="questionText" class="quiz__question">Question text</h2>
+        <div id="answers" class="quiz__answers" role="group" aria-labelledby="questionText"></div>
+
+        <div id="feedback" class="quiz__feedback" aria-live="assertive"></div>
+
+        <div class="quiz__actions">
+          <button id="nextBtn" class="btn btn--primary" disabled>Next</button>
+          <button id="skipBtn" class="btn btn--ghost">Skip</button>
+        </div>
+      </section>
+
+      <section id="summary" class="summary hidden" aria-live="polite">
+        <h2>Quiz Summary</h2>
+        <p id="scoreLine"></p>
+        <p id="timeLine"></p>
+        <div class="summary__actions">
+          <button id="restartBtn" class="btn btn--primary">Restart</button>
+          <button id="reviewBtn" class="btn btn--ghost">Review Answers</button>
+        </div>
+        <ol id="reviewList" class="review hidden"></ol>
+      </section>
+    </main>
+
+    <footer class="app__footer">
+      <span>Built with HTML, CSS, and JavaScript</span>
+    </footer>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+* { box-sizing: border-box; }
+:root {
+  --bg: #0f172a;
+  --panel: #111827;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --primary: #6366f1;
+  --primary-600: #5458ee;
+  --good: #10b981;
+  --bad: #ef4444;
+  --border: #1f2937;
+  --shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+[data-theme="light"] {
+  --bg: #f3f4f6;
+  --panel: #ffffff;
+  --text: #111827;
+  --muted: #4b5563;
+  --border: #e5e7eb;
+  --shadow: 0 10px 30px rgba(0,0,0,0.075);
+}
+
+html, body { height: 100%; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text); background: radial-gradient(1200px 800px at 10% 10%, rgba(99,102,241,0.08), transparent 50%), var(--bg);
+  display: grid; place-items: center; padding: 24px;
+}
+
+.app { width: 100%; max-width: 780px; }
+.app__header, .app__footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.app__title { margin: 0; font-size: 28px; letter-spacing: 0.4px; }
+.app__footer { margin-top: 18px; color: var(--muted); font-size: 14px; }
+
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 22px; box-shadow: var(--shadow); }
+
+.intro__features { color: var(--muted); }
+.intro__features li { margin: 6px 0; }
+.intro__actions { margin-top: 16px; }
+
+.quiz.hidden, .summary.hidden, .review.hidden { display: none; }
+
+.quiz__meta { display: flex; align-items: center; gap: 12px; justify-content: space-between; margin-bottom: 12px; }
+.progress { flex: 1; height: 10px; background: rgba(99,102,241,0.2); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+.progress__bar { height: 100%; background: linear-gradient(90deg, var(--primary), var(--primary-600)); width: 0%; transition: width 240ms ease; }
+.quiz__counts { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.quiz__question { margin: 10px 0 12px; font-size: 20px; }
+.quiz__answers { display: grid; gap: 10px; }
+
+.answer {
+  display: flex; align-items: center; gap: 12px; padding: 14px 14px; border: 1px solid var(--border); background: color-mix(in srgb, var(--panel), transparent 10%);
+  border-radius: 12px; cursor: pointer; transition: transform 80ms ease, background 160ms ease, border-color 160ms ease; text-align: left;
+}
+.answer:hover { transform: translateY(-1px); }
+.answer[disabled] { opacity: 0.8; cursor: not-allowed; }
+.answer__radio { width: 18px; height: 18px; border: 2px solid var(--muted); border-radius: 50%; position: relative; flex: 0 0 18px; }
+.answer__radio::after { content: ""; position: absolute; inset: 3px; background: var(--primary); border-radius: 50%; transform: scale(0); transition: 160ms ease; }
+.answer[aria-checked="true"] .answer__radio::after { transform: scale(1); }
+
+.answer.correct { border-color: color-mix(in srgb, var(--good), #000 15%); background: color-mix(in srgb, var(--good), transparent 92%); }
+.answer.wrong { border-color: color-mix(in srgb, var(--bad), #000 10%); background: color-mix(in srgb, var(--bad), transparent 92%); }
+
+.quiz__feedback { min-height: 20px; margin-top: 8px; font-weight: 600; }
+.quiz__feedback--good { color: var(--good); }
+.quiz__feedback--bad { color: var(--bad); }
+
+.quiz__actions { margin-top: 14px; display: flex; gap: 10px; justify-content: flex-end; }
+
+.summary__actions { display: flex; gap: 10px; margin-top: 12px; }
+.review { margin-top: 12px; display: grid; gap: 10px; }
+.review li { background: color-mix(in srgb, var(--panel), transparent 10%); border: 1px solid var(--border); padding: 10px 12px; border-radius: 10px; }
+
+.btn { padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); cursor: pointer; transition: transform 80ms ease, background 160ms ease, border-color 160ms ease; font-weight: 600; }
+.btn:active { transform: translateY(1px); }
+.btn--primary { background: linear-gradient(180deg, color-mix(in srgb, var(--primary), white 8%), var(--primary)); color: white; border: 1px solid color-mix(in srgb, var(--primary), #000 20%); }
+.btn--primary:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn--ghost { background: transparent; color: var(--text); }
+
+@media (prefers-reduced-motion: reduce) {
+  .answer:hover, .btn:active { transform: none; }
+  .progress__bar { transition: none; }
+}
